@@ -1,8 +1,17 @@
 {
- "updated": "2026-11-27T16:39:11.411Z",
+ "updated": "2026-12-02T02:24:38.561Z",
  "source": "openrouter",
  "count": 13,
  "models": [
+  {
+   "id": "scaledown/toolcall:free",
+   "name": "ScaleDown: Toolcall (free)",
+   "ctx": 1000000,
+   "tools": true,
+   "vision": false,
+   "reasoning": false,
+   "created": 1796133865
+  },
   {
    "id": "baidu/ernie-5.5-flash-preview:free",
    "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
@@ -20,15 +29,6 @@
    "vision": false,
    "reasoning": true,
    "created": 1794009477
-  },
-  {
-   "id": "particle-ai/particle-1:free",
-   "name": "Particle AI: Particle-1 (free)",
-   "ctx": 1048576,
-   "tools": true,
-   "vision": true,
-   "reasoning": true,
-   "created": 1793207893
   },
   {
    "id": "recursive/flint-v1.0:free",
