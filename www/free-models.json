@@ -1,8 +1,26 @@
 {
- "updated": "2026-12-02T02:24:38.561Z",
+ "updated": "2026-12-03T07:15:26.931Z",
  "source": "openrouter",
- "count": 13,
+ "count": 15,
  "models": [
+  {
+   "id": "~recursive/flint-latest:free",
+   "name": "Recursive: Flint Latest (free)",
+   "ctx": 262144,
+   "tools": true,
+   "vision": false,
+   "reasoning": true,
+   "created": 1796252847
+  },
+  {
+   "id": "recursive/flint-v1.1:free",
+   "name": "Recursive: Flint 1.1 (free)",
+   "ctx": 262144,
+   "tools": true,
+   "vision": false,
+   "reasoning": true,
+   "created": 1796248465
+  },
   {
    "id": "scaledown/toolcall:free",
    "name": "ScaleDown: Toolcall (free)",
@@ -31,13 +49,13 @@
    "created": 1794009477
   },
   {
-   "id": "recursive/flint-v1.0:free",
-   "name": "Recursive: Flint (free)",
-   "ctx": 262144,
+   "id": "particle-ai/particle-1:free",
+   "name": "Particle AI: Particle-1 (free)",
+   "ctx": 1048576,
    "tools": true,
-   "vision": false,
+   "vision": true,
    "reasoning": true,
-   "created": 1792622765
+   "created": 1793207893
   },
   {
    "id": "nvidia/nemotron-3.5-super-vl:free",
