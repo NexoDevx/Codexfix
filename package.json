@@ -1,0 +1,21 @@
+{
+  "name": "codemobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "android:sync": "node scripts/vendor.mjs && node scripts/injetar-modulos.mjs && rm -rf android/app/src/main/assets/public && mkdir -p android/app/src/main/assets && cp -r www android/app/src/main/assets/public && cp capacitor.config.json android/app/src/main/assets/capacitor.config.json",
+    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "modulos": "node scripts/vendor.mjs && node scripts/injetar-modulos.mjs",
+    "modelos": "node scripts/atualizar-modelos.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/preferences": "^6.0.2",
+    "js-yaml": "^4.1.0"
+  }
+}

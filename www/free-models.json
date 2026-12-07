@@ -1,0 +1,34 @@
+{
+ "updated": "2026-12-04T14:08:49.322Z",
+ "source": "openrouter",
+ "count": 3,
+ "models": [
+  {
+   "id": "acme/alfa:free",
+   "name": "Alfa (free)",
+   "ctx": 131072,
+   "tools": true,
+   "vision": true,
+   "reasoning": true,
+   "created": 300
+  },
+  {
+   "id": "acme/beta:free",
+   "name": "Beta (free)",
+   "ctx": 8192,
+   "tools": false,
+   "vision": false,
+   "reasoning": false,
+   "created": 200
+  },
+  {
+   "id": "acme/sempreco:free",
+   "name": "Sem preço informado",
+   "ctx": 4096,
+   "tools": false,
+   "vision": false,
+   "reasoning": false,
+   "created": 100
+  }
+ ]
+}

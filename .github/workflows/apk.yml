@@ -1,0 +1,126 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: codemobile-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Testar e compilar APK Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Configurar Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Verificar SDK Android instalado
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --list_installed | grep -E 'platform-tools|platforms;android-34|build-tools;34.0.0'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Instalar dependências JavaScript
+        run: npm install --no-audit --no-fund
+
+      - name: Preparar dependências locais (YAML/OpenAPI)
+        run: node scripts/vendor.mjs
+
+      - name: Injetar módulos e verificar assets
+        run: |
+          node scripts/injetar-modulos.mjs
+          node scripts/injetar-modulos.mjs --check
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Preparar projeto Android/Capacitor
+        run: |
+          [ -d android ] || npx cap add android
+          grep -q 'android:extractNativeLibs="true"' android/app/src/main/AndroidManifest.xml || \
+            sed -i 's/<application/<application android:usesCleartextTraffic="true" android:extractNativeLibs="true"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Linux embutido (obrigatório para MCP STDIO e hooks Claude) — PRoot + Alpine
+        run: bash native/setup-linux.sh
+
+      - name: Registrar seletor nativo de pastas Android
+        run: bash native/setup-folder.sh
+
+      - name: Sincronizar web assets e plugins Capacitor
+        run: npx cap sync android
+
+      - name: Compilar APK debug
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Verificar conteúdo obrigatório do APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          unzip -p "$APK" 'classes*.dex' | grep -aq 'FolderPlugin'
+          unzip -p "$APK" 'classes*.dex' | grep -aq 'ShellPlugin'
+          unzip -l "$APK" | grep -q 'assets/public/index.html'
+          unzip -l "$APK" | grep -q 'assets/public/vendor/js-yaml.min.js'
+          unzip -l "$APK" | grep -q 'libproot.so'
+          unzip -l "$APK" | grep -q 'libproot-loader.so'
+          unzip -l "$APK" | grep -q 'assets/rootfs.bin'
+          echo 'APK validado: FolderPlugin, ShellPlugin, PRoot, loader e Alpine incluídos.'
+
+      - name: Publicar APK como artefato
+        uses: actions/upload-artifact@v7
+        with:
+          name: CodeMobile-apk-${{ github.sha }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar/atualizar Release latest
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp android/app/build/outputs/apk/debug/app-debug.apk CodeMobile.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest CodeMobile.apk --clobber
+            gh release edit latest --title "CodeMobile (último build)" \
+              --notes "APK gerado automaticamente do commit ${GITHUB_SHA::7}. Baixe CodeMobile.apk e instale no Android."
+          else
+            gh release create latest CodeMobile.apk --target "$GITHUB_SHA" \
+              --title "CodeMobile (último build)" \
+              --notes "APK gerado automaticamente do commit ${GITHUB_SHA::7}. Baixe CodeMobile.apk e instale no Android."
+          fi
