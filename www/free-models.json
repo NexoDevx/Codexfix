@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T18:34:13.858Z",
+ "updated": "2026-12-10T22:52:53.858Z",
  "source": "openrouter",
- "count": 15,
+ "count": 14,
  "models": [
   {
    "id": "meta/muse-ember-1.1:free",
@@ -47,15 +47,6 @@
    "vision": false,
    "reasoning": true,
    "created": 1794009477
-  },
-  {
-   "id": "particle-ai/particle-1:free",
-   "name": "Particle AI: Particle-1 (free)",
-   "ctx": 1048576,
-   "tools": true,
-   "vision": true,
-   "reasoning": true,
-   "created": 1793207893
   },
   {
    "id": "nvidia/nemotron-3.5-super-vl:free",
