@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T22:52:53.858Z",
+ "updated": "2026-12-15T01:53:26.785Z",
  "source": "openrouter",
- "count": 14,
+ "count": 16,
  "models": [
   {
    "id": "meta/muse-ember-1.1:free",
@@ -56,6 +56,24 @@
    "vision": true,
    "reasoning": true,
    "created": 1792076662
+  },
+  {
+   "id": "~z-ai/glm-latest:free",
+   "name": "Z.ai: GLM Latest (free)",
+   "ctx": 1048576,
+   "tools": true,
+   "vision": false,
+   "reasoning": true,
+   "created": 1787151053
+  },
+  {
+   "id": "z-ai/glm-5.3:free",
+   "name": "Z.ai: GLM 5.3 (free)",
+   "ctx": 1048576,
+   "tools": true,
+   "vision": false,
+   "reasoning": true,
+   "created": 1787086655
   },
   {
    "id": "nvidia/nemotron-3.5-lightning:free",
