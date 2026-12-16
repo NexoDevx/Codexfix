@@ -1,8 +1,26 @@
 {
- "updated": "2026-12-15T01:53:26.785Z",
+ "updated": "2026-12-16T02:23:41.122Z",
  "source": "openrouter",
- "count": 16,
+ "count": 18,
  "models": [
+  {
+   "id": "google/lyria-4",
+   "name": "Google: Lyria 4",
+   "ctx": 1048576,
+   "tools": false,
+   "vision": false,
+   "reasoning": false,
+   "created": 1797376078
+  },
+  {
+   "id": "scaledown/toolcall-fast:free",
+   "name": "ScaleDown: Toolcall Fast (free)",
+   "ctx": 100000,
+   "tools": true,
+   "vision": false,
+   "reasoning": false,
+   "created": 1797356898
+  },
   {
    "id": "meta/muse-ember-1.1:free",
    "name": "Meta: Muse Ember 1.1 (free)",
