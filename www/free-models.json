@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T02:23:41.122Z",
+ "updated": "2026-12-16T17:17:11.136Z",
  "source": "openrouter",
- "count": 18,
+ "count": 17,
  "models": [
   {
    "id": "google/lyria-4",
@@ -20,15 +20,6 @@
    "vision": false,
    "reasoning": false,
    "created": 1797356898
-  },
-  {
-   "id": "meta/muse-ember-1.1:free",
-   "name": "Meta: Muse Ember 1.1 (free)",
-   "ctx": 1048576,
-   "tools": true,
-   "vision": true,
-   "reasoning": true,
-   "created": 1796741635
   },
   {
    "id": "~recursive/flint-latest:free",
