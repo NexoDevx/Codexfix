@@ -1,8 +1,17 @@
 {
- "updated": "2026-12-16T17:17:11.136Z",
+ "updated": "2026-12-19T12:20:55.512Z",
  "source": "openrouter",
- "count": 17,
+ "count": 18,
  "models": [
+  {
+   "id": "prime-intellect/intellect-4:free",
+   "name": "Prime Intellect: INTELLECT-4 (free)",
+   "ctx": 1048576,
+   "tools": true,
+   "vision": false,
+   "reasoning": true,
+   "created": 1797646072
+  },
   {
    "id": "google/lyria-4",
    "name": "Google: Lyria 4",
